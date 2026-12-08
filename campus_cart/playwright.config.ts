@@ -2,6 +2,7 @@ import { defineConfig, devices } from "@playwright/test";
 
 export default defineConfig({
   testDir: "./e2e",
+  timeout: 60000,
   fullyParallel: false,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
@@ -21,11 +22,14 @@ export default defineConfig({
   webServer: {
     command: "npm run start",
     url: "http://localhost:3000",
-    reuseExistingServer: true,
+    reuseExistingServer: !process.env.CI,
     timeout: 120000,
     env: {
-      USE_TEST_DB: "true",
+      MONGODB_URI: process.env.MONGODB_URI_TEST || "mongodb://localhost:27017/campuscart_test",
       MONGODB_URI_TEST: process.env.MONGODB_URI_TEST || "mongodb://localhost:27017/campuscart_test",
+      USE_TEST_DB: "true",
+      AUTH_TRUST_HOST: "true",
+      AUTH_SECRET: process.env.AUTH_SECRET || "development_secret_change_in_production",
       PORT: "3000",
     },
   },

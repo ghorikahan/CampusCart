@@ -66,8 +66,11 @@ export function UnavailableFavoriteCard({
       if (res.success) {
         toast.success("Removed from saved items");
         mutate("/api/favorites/count");
-        onRemoved?.();
-        router.refresh();
+        if (onRemoved) {
+          onRemoved();
+        } else {
+          router.refresh();
+        }
       } else {
         toast.error(res.error || "Failed to remove item.");
       }
@@ -115,7 +118,7 @@ export function UnavailableFavoriteCard({
                 alt={listing?.title || "Listing image"}
                 fill
                 sizes="80px"
-                className="object-cover opacity-70"
+                className="object-cover opacity-70 pointer-events-none"
               />
             ) : (
               <div className="flex h-full w-full items-center justify-center bg-muted/60 text-muted-foreground text-[10px]">

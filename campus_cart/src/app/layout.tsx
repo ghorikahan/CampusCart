@@ -69,7 +69,10 @@ export default function RootLayout({
       suppressHydrationWarning
       className={`${fontSans.variable} ${fontHeading.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col font-sans bg-background text-foreground pb-16 md:pb-0 overflow-x-hidden">
+      <body
+        suppressHydrationWarning
+        className="min-h-full flex flex-col font-sans bg-background text-foreground pb-16 md:pb-0 overflow-x-hidden"
+      >
         <ThemeProvider
           attribute="class"
           defaultTheme="system"

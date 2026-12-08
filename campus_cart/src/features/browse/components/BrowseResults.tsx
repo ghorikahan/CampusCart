@@ -4,6 +4,7 @@ import { ListingCard } from "@/components/shared/ListingCard";
 import { EmptyState } from "@/components/shared/EmptyState";
 import { FadeInStagger, FadeInStaggerItem } from "@/components/shared/Motion";
 import { ActiveFilterChips } from "./ActiveFilterChips";
+import { CategoryQuickBar } from "./CategoryQuickBar";
 import { BrowseSortSelect } from "./BrowseSortSelect";
 import { MobileFilterDrawer } from "./MobileFilterDrawer";
 import { BrowsePagination } from "./BrowsePagination";
@@ -41,6 +42,9 @@ export async function BrowseResults({ searchParams }: BrowseResultsProps) {
           <BrowseSortSelect />
         </div>
       </div>
+
+      {/* Category Quick Filter Pills */}
+      <CategoryQuickBar />
 
       {/* Active Filter Chips */}
       <ActiveFilterChips />

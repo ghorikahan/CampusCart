@@ -6,6 +6,11 @@ test.describe("Listings Creation, Search and Filter", () => {
     await resetAndSeedTestDb();
   });
 
+  test.beforeEach(async ({ context }) => {
+    await context.clearCookies();
+    await resetAndSeedTestDb();
+  });
+
   test("should allow an authenticated seller to create a new listing", async ({ page }) => {
     await loginAs(page, "seller@campus.edu", "password123");
 

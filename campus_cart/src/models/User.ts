@@ -1,7 +1,7 @@
 import mongoose, { Schema, type Document, type Model, type Types } from "mongoose";
 
 export type ContactPreference = "IN_APP" | "EMAIL" | "PHONE" | "WHATSAPP";
-export type AuthProvider = "CREDENTIALS" | "GOOGLE";
+export type AuthProvider = "CREDENTIALS";
 
 export interface IGeoJSONPoint {
   type: "Point";
@@ -111,7 +111,7 @@ const UserSchema = new Schema<IUser>(
     },
     authProvider: {
       type: String,
-      enum: ["CREDENTIALS", "GOOGLE"],
+      enum: ["CREDENTIALS"],
       default: "CREDENTIALS",
       required: true,
     },

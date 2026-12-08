@@ -226,4 +226,3 @@ export function NotificationsView({
     </div>
   );
 }
-

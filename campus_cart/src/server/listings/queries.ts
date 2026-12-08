@@ -158,18 +158,21 @@ export async function incrementViewCount(listingId: string): Promise<boolean> {
     // Keep max 50 recent listing IDs to prevent cookie header bloat
     const updatedIds = Array.from(viewedSet).slice(-50).join(",");
 
-    cookieStore.set(cookieName, updatedIds, {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
-      sameSite: "lax",
-      maxAge: 60 * 60 * 24, // 24 hours
-      path: "/",
-    });
+    try {
+      cookieStore.set(cookieName, updatedIds, {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === "production",
+        sameSite: "lax",
+        maxAge: 60 * 60 * 24, // 24 hours
+        path: "/",
+      });
+    } catch {
+      // Cookies can only be set in Server Actions or Route Handlers in Next.js
+    }
 
     return true;
   } catch (error) {
-    // If called in a context where cookies cannot be set (e.g., streaming/static), handle gracefully
-    console.warn("incrementViewCount skipped or failed:", error);
+    console.error("incrementViewCount unexpected error:", error);
     return false;
   }
 }

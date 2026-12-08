@@ -20,7 +20,14 @@ export const listingTypes = ["FOR_SALE", "FREE", "EXCHANGE"] as const;
 export const listingStatuses = ["AVAILABLE", "RESERVED", "SOLD"] as const;
 
 export const listingImageSchema = z.object({
-  url: z.string().url("Valid image URL is required"),
+  url: z
+    .string()
+    .trim()
+    .min(1, "Valid image URL is required")
+    .refine(
+      (val) => val.startsWith("/") || /^https?:\/\/.+/.test(val),
+      "Valid image URL is required"
+    ),
   publicId: z.string().optional(),
   width: z.number().int().positive().optional(),
   height: z.number().int().positive().optional(),
@@ -93,7 +100,7 @@ function refinePricingAndExchange(
     listingType: "FOR_SALE" | "FREE" | "EXCHANGE";
     price?: number | null;
     exchangeFor?: string | null;
-  },
+  },  
   ctx: z.RefinementCtx
 ) {
   if (data.listingType === "FOR_SALE") {
@@ -163,4 +170,3 @@ export type UpdateListingOutput = z.output<typeof updateListingSchema>;
 export const updateListingStatusSchema = z.object({
   status: z.enum(listingStatuses),
 });
-

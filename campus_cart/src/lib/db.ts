@@ -1,5 +1,18 @@
+import dns from "node:dns";
 import mongoose, { type Mongoose } from "mongoose";
 import { env } from "@/lib/env";
+
+const LOOPBACK_DNS = new Set(["127.0.0.1", "::1"]);
+
+function ensureSrvDnsResolver(uri: string): boolean {
+  if (!uri.startsWith("mongodb+srv://")) return false;
+  const servers = dns.getServers();
+  if (servers.length === 0 || servers.every((s) => LOOPBACK_DNS.has(s))) {
+    dns.setServers(["8.8.8.8", "1.1.1.1"]);
+    return true;
+  }
+  return false;
+}
 
 interface MongooseCache {
   conn: Mongoose | null;
@@ -45,8 +58,16 @@ export async function connectDB(customUri?: string): Promise<Mongoose> {
       maxPoolSize: 10,
     };
 
-    cached.promise = mongoose.connect(uri, opts).then((m) => {
-      return m;
+    ensureSrvDnsResolver(uri);
+
+    cached.promise = mongoose.connect(uri, opts).catch((err: unknown) => {
+      const msg = err instanceof Error ? err.message : String(err);
+      if (uri.startsWith("mongodb+srv://") && msg.includes("querySrv")) {
+        // Fallback when local Windows/router DNS refuses SRV lookups
+        dns.setServers(["8.8.8.8", "1.1.1.1"]);
+        return mongoose.connect(uri, opts);
+      }
+      throw err;
     });
   }
 

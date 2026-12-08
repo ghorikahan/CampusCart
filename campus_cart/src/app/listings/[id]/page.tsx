@@ -22,13 +22,14 @@ import { getCurrentUser } from "@/server/auth";
 import {
   getListingById,
   getSimilarListings,
-  incrementViewCount,
 } from "@/server/listings/queries";
+import { ViewTracker } from "@/components/shared/ViewTracker";
 import { isListingFavorited, getUserFavoriteListingIds } from "@/server/favorites";
 import { getMyEnquiryForListing } from "@/server/enquiries/queries";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { StatusBadge } from "@/components/shared/StatusBadge";
 import { ImageGallery } from "@/components/shared/ImageGallery";
 import { ListingCard } from "@/components/shared/ListingCard";
 import {
@@ -128,10 +129,7 @@ export default async function ListingDetailPage({ params }: ListingDetailPagePro
     notFound();
   }
 
-  // 2. Increment view count (cookie-protected to prevent spam)
-  await incrementViewCount(id);
-
-  // 3. Fetch listing data and current user
+  // 2. Fetch listing data and current user
   const [listingData, currentUser] = await Promise.all([
     getListingById(id),
     getCurrentUser(),
@@ -220,6 +218,7 @@ export default async function ListingDetailPage({ params }: ListingDetailPagePro
 
   return (
     <div className="min-h-screen bg-background pb-16">
+      <ViewTracker listingId={id} />
       {/* Top Banner for Special States */}
       {!listing.isActive && isOwner && (
         <div className="bg-amber-500/10 border-b border-amber-500/20 text-amber-900 dark:text-amber-200 px-4 py-2.5 text-xs text-center font-medium flex items-center justify-center gap-2">
@@ -231,8 +230,8 @@ export default async function ListingDetailPage({ params }: ListingDetailPagePro
       )}
 
       {listing.status === "SOLD" && (
-        <div className="bg-purple-500/10 border-b border-purple-500/20 text-purple-900 dark:text-purple-200 px-4 py-3 text-sm text-center font-medium flex items-center justify-center gap-2">
-          <CheckCircle2 className="h-4 w-4 shrink-0 text-purple-600 dark:text-purple-400" />
+        <div className="bg-status-sold/10 border-b border-status-sold/20 text-foreground px-4 py-3 text-sm text-center font-medium flex items-center justify-center gap-2">
+          <CheckCircle2 className="h-4 w-4 shrink-0 text-status-sold" />
           <span>
             <strong>Item Sold:</strong> This listing is no longer available. Check similar student items below.
           </span>
@@ -240,8 +239,8 @@ export default async function ListingDetailPage({ params }: ListingDetailPagePro
       )}
 
       {listing.status === "RESERVED" && (
-        <div className="bg-amber-500/10 border-b border-amber-500/20 text-amber-900 dark:text-amber-200 px-4 py-2.5 text-xs text-center font-medium flex items-center justify-center gap-2">
-          <Info className="h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
+        <div className="bg-status-reserved/10 border-b border-status-reserved/20 text-foreground px-4 py-2.5 text-xs text-center font-medium flex items-center justify-center gap-2">
+          <Info className="h-4 w-4 shrink-0 text-status-reserved" />
           <span>
             <strong>Item Reserved:</strong> A buyer has reserved this item. It may become available if not completed.
           </span>
@@ -286,7 +285,7 @@ export default async function ListingDetailPage({ params }: ListingDetailPagePro
               {/* Sold Out Watermark / Overlay if Sold */}
               {listing.status === "SOLD" && (
                 <div className="absolute top-4 left-4 z-20 pointer-events-none">
-                  <Badge className="bg-purple-600/90 hover:bg-purple-600 text-white text-xs font-bold uppercase tracking-wider px-3 py-1 shadow-md">
+                  <Badge variant="sold" className="text-xs font-bold uppercase tracking-wider px-3 py-1 shadow-md">
                     Sold Out
                   </Badge>
                 </div>
@@ -412,21 +411,7 @@ export default async function ListingDetailPage({ params }: ListingDetailPagePro
                   </div>
 
                   {/* Status Badge */}
-                  {listing.status === "AVAILABLE" && (
-                    <Badge variant="success" className="text-xs font-semibold py-0.5 px-2.5 rounded-lg">
-                      Available
-                    </Badge>
-                  )}
-                  {listing.status === "RESERVED" && (
-                    <Badge variant="warning" className="text-xs font-semibold py-0.5 px-2.5 rounded-lg">
-                      Reserved
-                    </Badge>
-                  )}
-                  {listing.status === "SOLD" && (
-                    <Badge variant="secondary" className="text-xs font-semibold py-0.5 px-2.5 rounded-lg bg-purple-100 text-purple-800 dark:bg-purple-950/40 dark:text-purple-300">
-                      Sold
-                    </Badge>
-                  )}
+                  <StatusBadge status={listing.status} className="text-xs font-semibold py-0.5 px-2.5 rounded-lg" />
                 </div>
 
                 {/* Title */}
@@ -439,14 +424,14 @@ export default async function ListingDetailPage({ params }: ListingDetailPagePro
                   {listing.listingType === "FREE" ? (
                     <div className="flex flex-col">
                       <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Price</span>
-                      <span className="font-heading text-3xl font-extrabold text-emerald-600 dark:text-emerald-400">
+                      <span className="font-heading text-3xl font-extrabold text-type-free">
                         Free Giveaway
                       </span>
                     </div>
                   ) : listing.listingType === "EXCHANGE" ? (
                     <div className="flex flex-col">
                       <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Listing Type</span>
-                      <span className="font-heading text-3xl font-extrabold text-indigo-600 dark:text-indigo-400">
+                      <span className="font-heading text-3xl font-extrabold text-type-exchange">
                         Item Exchange
                       </span>
                     </div>
@@ -454,7 +439,7 @@ export default async function ListingDetailPage({ params }: ListingDetailPagePro
                     <div className="flex flex-col">
                       <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Asking Price</span>
                       <div className="flex items-baseline gap-1.5">
-                        <span className="font-heading text-3xl sm:text-4xl font-extrabold text-foreground">
+                        <span className="font-heading text-3xl sm:text-4xl font-extrabold text-type-sale">
                           ₹{(listing.price ?? 0).toLocaleString("en-IN")}
                         </span>
                       </div>

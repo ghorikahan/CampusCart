@@ -1,26 +1,27 @@
 import { Badge } from "@/components/ui/badge";
 
-type ListingStatus = "AVAILABLE" | "RESERVED" | "SOLD";
-type ListingType = "FOR_SALE" | "FREE" | "EXCHANGE";
+export type ListingStatus = "AVAILABLE" | "RESERVED" | "SOLD" | "REJECTED";
 
 interface StatusBadgeProps {
   status: ListingStatus;
-  listingType?: ListingType;
   className?: string;
 }
 
-const statusConfig: Record<ListingStatus, { label: string; variant: "success" | "warning" | "secondary" }> = {
-  AVAILABLE: { label: "Available", variant: "success" },
-  RESERVED: { label: "Reserved", variant: "warning" },
-  SOLD: { label: "Sold", variant: "secondary" },
+const statusConfig: Record<
+  ListingStatus,
+  { label: string; variant: "available" | "reserved" | "sold" | "rejected" }
+> = {
+  AVAILABLE: { label: "Available", variant: "available" },
+  RESERVED: { label: "Reserved", variant: "reserved" },
+  SOLD: { label: "Sold", variant: "sold" },
+  REJECTED: { label: "Rejected", variant: "rejected" },
 };
 
 export function StatusBadge({ status, className }: StatusBadgeProps) {
-  const config = statusConfig[status];
+  const config = statusConfig[status] ?? { label: status, variant: "available" };
   return (
     <Badge variant={config.variant} className={className}>
       {config.label}
     </Badge>
   );
 }
-

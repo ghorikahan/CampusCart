@@ -46,7 +46,7 @@ export async function Navbar() {
 
               {/* Sell CTA */}
               <Link href="/listings/new" className="hidden sm:block">
-                <Button size="sm" className="gap-1.5 rounded-xl">
+                <Button size="sm" className="gap-1.5 rounded-xl bg-accent text-accent-foreground hover:bg-accent/90 shadow-sm font-semibold">
                   <PlusCircle className="h-4 w-4" />
                   Sell
                 </Button>

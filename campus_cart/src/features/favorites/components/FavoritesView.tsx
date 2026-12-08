@@ -163,18 +163,16 @@ export function FavoritesView({
           </p>
 
           {currentFilter !== "all" ? (
-            <Link href="/favorites?filter=all">
-              <Button variant="outline" className="rounded-xl">
-                View all saved items
-              </Button>
-            </Link>
+            <Button variant="outline" asChild className="rounded-xl">
+              <Link href="/favorites?filter=all">View all saved items</Link>
+            </Button>
           ) : (
-            <Link href="/browse">
-              <Button className="rounded-xl gap-2 font-medium">
+            <Button asChild className="rounded-xl gap-2 font-medium">
+              <Link href="/browse">
                 <ShoppingBag className="h-4 w-4" />
                 Browse Marketplace
-              </Button>
-            </Link>
+              </Link>
+            </Button>
           )}
         </div>
       ) : (

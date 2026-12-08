@@ -2,113 +2,114 @@
 
 /* ============================================================
    CAMPUSCART DESIGN TOKENS
-   Primary: Indigo/Violet campus vibe
-   Accent: Emerald for positive states
+   Theme: Sage + Terracotta (Warm, Human, Thrift-Store Feel)
+   Ratio: 60% Cream/Neutrals, 30% Sage & Tints, 10% Terracotta
    ============================================================ */
 
 @layer base {
   :root {
-    /* Background & Surface */
-    --background: 0 0% 99%;
-    --foreground: 224 71% 4%;
+    /* 60% Cream & Warm Neutrals */
+    --background: #FBF9F5;
+    --foreground: #25211C;
 
-    --card: 0 0% 100%;
-    --card-foreground: 224 71% 4%;
+    --card: #FFFFFF;
+    --card-foreground: #25211C;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 224 71% 4%;
+    --popover: #FFFFFF;
+    --popover-foreground: #25211C;
 
-    /* Primary — Indigo 600 */
-    --primary: 239 84% 67%;
-    --primary-foreground: 0 0% 100%;
+    --muted: #F3EFE7;
+    --muted-foreground: #7A7168;
 
-    /* Secondary — Soft Indigo tint */
-    --secondary: 240 60% 97%;
-    --secondary-foreground: 239 84% 40%;
+    --border: #E8E2D8;
+    --input: #E8E2D8;
 
-    /* Muted surface */
-    --muted: 220 14% 96%;
-    --muted-foreground: 220 9% 46%;
+    /* 30% Sage Green & Tints (Primary #3F6B4F) */
+    --primary: #3F6B4F;
+    --primary-hover: #2F5640;
+    --primary-foreground: #FFFFFF;
+    --primary-tint: #EEF4EF;
 
-    /* Accent — Emerald 500 */
-    --accent: 160 84% 39%;
-    --accent-foreground: 0 0% 100%;
+    --secondary: #EEF4EF;
+    --secondary-foreground: #3F6B4F;
 
-    /* Destructive — Rose */
-    --destructive: 0 86% 60%;
-    --destructive-foreground: 0 0% 100%;
+    --ring: #3F6B4F;
 
-    /* Warning — Amber */
-    --warning: 38 92% 50%;
-    --warning-foreground: 0 0% 100%;
+    /* 10% Terracotta Accent (#D9714B — Only for Sell CTA, Notification Badge, Favorite Heart) */
+    --accent: #D9714B;
+    --accent-foreground: #FFFFFF;
 
-    /* Success — Emerald */
-    --success: 160 84% 39%;
-    --success-foreground: 0 0% 100%;
+    /* Destructive */
+    --destructive: #DC2626;
+    --destructive-foreground: #FFFFFF;
 
-    /* UI chrome */
-    --border: 220 13% 91%;
-    --input: 220 13% 91%;
-    --ring: 239 84% 67%;
+    /* Semantic Status Tokens */
+    --status-available: #16A34A;
+    --status-reserved: #D97706;
+    --status-sold: #7A7168;
+    --status-rejected: #DC2626;
 
-    /* Radius */
-    --radius: 0.75rem;
+    /* Semantic Listing Type Tokens */
+    --type-free: #3F9B6B;
+    --type-exchange: #4A90A4;
+    --type-sale: #3F6B4F;
 
-    /* Shadows */
-    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-    --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
-    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
-    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    /* Radius: Soft rounded-2xl feel */
+    --radius: 1rem;
 
-    /* Campus-specific tokens */
-    --badge-free: 160 84% 39%;
-    --badge-exchange: 239 84% 67%;
-    --badge-sale: 224 71% 4%;
-    --badge-reserved: 38 92% 50%;
-    --badge-sold: 220 9% 46%;
-
-    --condition-new: 160 84% 39%;
-    --condition-like-new: 180 72% 35%;
-    --condition-good: 239 84% 67%;
-    --condition-fair: 38 92% 50%;
-    --condition-poor: 0 86% 60%;
+    /* Soft warm shadows (low-opacity brown tint) */
+    --shadow-sm: 0 1px 2px 0 rgb(37 33 28 / 0.05);
+    --shadow: 0 1px 3px 0 rgb(37 33 28 / 0.08), 0 1px 2px -1px rgb(37 33 28 / 0.08);
+    --shadow-md: 0 4px 6px -1px rgb(37 33 28 / 0.08), 0 2px 4px -2px rgb(37 33 28 / 0.08);
+    --shadow-lg: 0 10px 15px -3px rgb(37 33 28 / 0.08), 0 4px 6px -4px rgb(37 33 28 / 0.08);
   }
 
   .dark {
-    --background: 224 71% 4%;
-    --foreground: 210 20% 98%;
+    /* 60% Deep Earth Neutrals */
+    --background: #14120F;
+    --foreground: #EDE8DF;
 
-    --card: 222 47% 7%;
-    --card-foreground: 210 20% 98%;
+    --card: #1D1A16;
+    --card-foreground: #EDE8DF;
 
-    --popover: 222 47% 7%;
-    --popover-foreground: 210 20% 98%;
+    --popover: #1D1A16;
+    --popover-foreground: #EDE8DF;
 
-    /* Primary — Indigo 400 (lighter for dark bg) */
-    --primary: 239 84% 72%;
-    --primary-foreground: 0 0% 100%;
+    --muted: #26221D;
+    --muted-foreground: #A39A8E;
 
-    --secondary: 217 33% 15%;
-    --secondary-foreground: 239 84% 72%;
+    --border: #34302A;
+    --input: #34302A;
 
-    --muted: 217 33% 15%;
-    --muted-foreground: 215 20% 65%;
+    /* 30% Sage Green (Light Sage #7FB38F) */
+    --primary: #7FB38F;
+    --primary-hover: #98C9A6;
+    --primary-foreground: #14120F;
+    --primary-tint: #1E2B22;
 
-    --accent: 160 84% 44%;
-    --accent-foreground: 0 0% 100%;
+    --secondary: #26221D;
+    --secondary-foreground: #7FB38F;
 
-    --destructive: 0 72% 51%;
-    --destructive-foreground: 0 0% 100%;
+    --ring: #7FB38F;
 
-    --warning: 38 92% 50%;
-    --warning-foreground: 0 0% 100%;
+    /* 10% Warm Terracotta Accent (#E58A66) */
+    --accent: #E58A66;
+    --accent-foreground: #14120F;
 
-    --success: 160 84% 44%;
-    --success-foreground: 0 0% 100%;
+    /* Destructive */
+    --destructive: #EF4444;
+    --destructive-foreground: #FFFFFF;
 
-    --border: 217 33% 17%;
-    --input: 217 33% 17%;
-    --ring: 239 84% 72%;
+    /* Semantic Status Tokens (High contrast for Dark mode) */
+    --status-available: #22C55E;
+    --status-reserved: #F59E0B;
+    --status-sold: #A39A8E;
+    --status-rejected: #EF4444;
+
+    /* Semantic Listing Type Tokens */
+    --type-free: #56C28C;
+    --type-exchange: #68B4C8;
+    --type-sale: #7FB38F;
   }
 }
 
@@ -116,27 +117,38 @@
    TAILWIND v4 THEME MAPPING
    ============================================================ */
 @theme inline {
-  --color-background: hsl(var(--background));
-  --color-foreground: hsl(var(--foreground));
-  --color-card: hsl(var(--card));
-  --color-card-foreground: hsl(var(--card-foreground));
-  --color-popover: hsl(var(--popover));
-  --color-popover-foreground: hsl(var(--popover-foreground));
-  --color-primary: hsl(var(--primary));
-  --color-primary-foreground: hsl(var(--primary-foreground));
-  --color-secondary: hsl(var(--secondary));
-  --color-secondary-foreground: hsl(var(--secondary-foreground));
-  --color-muted: hsl(var(--muted));
-  --color-muted-foreground: hsl(var(--muted-foreground));
-  --color-accent: hsl(var(--accent));
-  --color-accent-foreground: hsl(var(--accent-foreground));
-  --color-destructive: hsl(var(--destructive));
-  --color-destructive-foreground: hsl(var(--destructive-foreground));
-  --color-border: hsl(var(--border));
-  --color-input: hsl(var(--input));
-  --color-ring: hsl(var(--ring));
-  --color-warning: hsl(var(--warning));
-  --color-success: hsl(var(--success));
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-tint: var(--primary-tint);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Semantic status tokens */
+  --color-status-available: var(--status-available);
+  --color-status-reserved: var(--status-reserved);
+  --color-status-sold: var(--status-sold);
+  --color-status-rejected: var(--status-rejected);
+
+  /* Semantic listing type tokens */
+  --color-type-free: var(--type-free);
+  --color-type-exchange: var(--type-exchange);
+  --color-type-sale: var(--type-sale);
 
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -156,13 +168,13 @@
    ============================================================ */
 @layer base {
   * {
-    border-color: hsl(var(--border));
-    outline-color: hsl(var(--ring) / 0.5);
+    border-color: var(--border);
+    outline-color: var(--ring);
   }
 
   body {
-    background-color: hsl(var(--background));
-    color: hsl(var(--foreground));
+    background-color: var(--background);
+    color: var(--foreground);
     font-family: var(--font-sans);
     font-feature-settings: "cv11", "ss01";
     font-variation-settings: "opsz" 32;
@@ -176,7 +188,7 @@
     letter-spacing: -0.02em;
   }
 
-  /* Custom scrollbar */
+  /* Custom warm scrollbar */
   ::-webkit-scrollbar {
     width: 6px;
     height: 6px;
@@ -185,16 +197,16 @@
     background: transparent;
   }
   ::-webkit-scrollbar-thumb {
-    background: hsl(var(--border));
+    background: var(--border);
     border-radius: 999px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: hsl(var(--muted-foreground));
+    background: var(--muted-foreground);
   }
 
   /* Focus rings */
   :focus-visible {
-    outline: 2px solid hsl(var(--ring));
+    outline: 2px solid var(--ring);
     outline-offset: 2px;
   }
 
@@ -203,6 +215,12 @@
     transition-property: color, background-color, border-color, opacity, transform, box-shadow;
     transition-duration: 150ms;
     transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* Hide browser-native password reveal/clear controls so custom toggle icon stays clean */
+  input[type="password"]::-ms-reveal,
+  input[type="password"]::-ms-clear {
+    display: none;
   }
 }
 
@@ -216,12 +234,12 @@
   }
   .card-hover:hover {
     transform: translateY(-2px);
-    box-shadow: 0 10px 25px -5px rgb(0 0 0 / 0.12), 0 4px 10px -6px rgb(0 0 0 / 0.08);
+    box-shadow: 0 10px 25px -5px rgb(37 33 28 / 0.12), 0 4px 10px -6px rgb(37 33 28 / 0.08);
   }
 
   /* Gradient heading */
   .gradient-heading {
-    background: linear-gradient(135deg, hsl(var(--primary)), hsl(239 84% 55%));
+    background: linear-gradient(135deg, var(--primary), var(--primary-hover));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -229,10 +247,10 @@
 
   /* Glass morphism card */
   .glass-card {
-    background: hsl(var(--card) / 0.8);
+    background: color-mix(in srgb, var(--card) 85%, transparent);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
-    border: 1px solid hsl(var(--border) / 0.6);
+    border: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
   }
 
   /* Status ribbon for SOLD / RESERVED */
@@ -257,9 +275,9 @@
   .skeleton {
     background: linear-gradient(
       90deg,
-      hsl(var(--muted)) 25%,
-      hsl(var(--muted) / 0.6) 37%,
-      hsl(var(--muted)) 63%
+      var(--muted) 25%,
+      color-mix(in srgb, var(--muted) 60%, transparent) 37%,
+      var(--muted) 63%
     );
     background-size: 400% 100%;
     animation: skeleton-loading 1.4s ease infinite;
@@ -307,4 +325,3 @@
     scroll-behavior: auto !important;
   }
 }
-

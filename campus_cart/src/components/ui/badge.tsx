@@ -8,18 +8,40 @@ const badgeVariants = cva(
     variants: {
       variant: {
         default:
-          "border-transparent bg-primary text-primary-foreground shadow hover:bg-primary/80",
+          "border-transparent bg-primary text-primary-foreground shadow-sm hover:bg-primary/90",
         secondary:
           "border-transparent bg-secondary text-secondary-foreground hover:bg-secondary/80",
         destructive:
-          "border-transparent bg-destructive text-destructive-foreground shadow hover:bg-destructive/80",
+          "border-transparent bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90",
         outline: "text-foreground border-border",
+        accent:
+          "border-transparent bg-accent text-accent-foreground shadow-sm hover:bg-accent/90",
+
+        /* Semantic status variants mapped to tokens */
+        available:
+          "border-status-available/30 bg-status-available/15 text-status-available font-semibold",
+        reserved:
+          "border-status-reserved/30 bg-status-reserved/15 text-status-reserved font-semibold",
+        sold:
+          "border-status-sold/30 bg-status-sold/15 text-status-sold font-semibold",
+        rejected:
+          "border-status-rejected/30 bg-status-rejected/15 text-status-rejected font-semibold",
+
+        /* Semantic listing type variants mapped to tokens */
+        sale:
+          "border-type-sale/30 bg-type-sale/15 text-type-sale font-semibold",
+        free:
+          "border-type-free/30 bg-type-free/15 text-type-free font-semibold",
+        exchange:
+          "border-type-exchange/30 bg-type-exchange/15 text-type-exchange font-semibold",
+
+        /* Backward compatibility aliases */
         success:
-          "border-transparent bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border-emerald-500/20",
+          "border-status-available/30 bg-status-available/15 text-status-available font-semibold",
         warning:
-          "border-transparent bg-amber-500/15 text-amber-700 dark:text-amber-400 border-amber-500/20",
+          "border-status-reserved/30 bg-status-reserved/15 text-status-reserved font-semibold",
         indigo:
-          "border-transparent bg-indigo-500/15 text-indigo-700 dark:text-indigo-400 border-indigo-500/20",
+          "border-type-exchange/30 bg-type-exchange/15 text-type-exchange font-semibold",
       },
     },
     defaultVariants: {
@@ -39,4 +61,3 @@ function Badge({ className, variant, ...props }: BadgeProps) {
 }
 
 export { Badge, badgeVariants };
-

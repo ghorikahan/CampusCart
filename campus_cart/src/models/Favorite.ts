@@ -11,7 +11,7 @@ export interface IFavorite {
 export type FavoriteDocument = Document<Types.ObjectId, object, IFavorite> & IFavorite;
 
 const FavoriteSchema = new Schema<IFavorite>(
-  {
+  { 
     user: {
       type: Schema.Types.ObjectId,
       ref: "User",
@@ -41,4 +41,3 @@ export const Favorite: Model<IFavorite> =
   mongoose.models.Favorite || mongoose.model<IFavorite>("Favorite", FavoriteSchema);
 
 export default Favorite;
-

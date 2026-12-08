@@ -129,7 +129,7 @@ export function NavbarNotifications() {
           {unreadCount > 0 && (
             <span
               className={cn(
-                "absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-bold text-primary-foreground shadow-sm",
+                "absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-accent px-1 text-[10px] font-bold text-accent-foreground shadow-sm",
                 "animate-in zoom-in-75 duration-200"
               )}
             >
@@ -233,7 +233,7 @@ export function NavbarNotifications() {
                         {notif.title}
                       </p>
                       {isUnread && (
-                        <span className="h-2 w-2 shrink-0 rounded-full bg-primary" />
+                        <span className="h-2 w-2 shrink-0 rounded-full bg-accent" />
                       )}
                     </div>
 

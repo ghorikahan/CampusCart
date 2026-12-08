@@ -85,4 +85,3 @@ export function NotificationIcon({
     </div>
   );
 }
-

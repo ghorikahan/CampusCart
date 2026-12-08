@@ -1,8 +1,19 @@
 "use client";
 
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useCallback, useState } from "react";
-import { SlidersHorizontal, RotateCcw, MapPin, Navigation, Loader2 } from "lucide-react";
+import { useCallback, useId, useState } from "react";
+import {
+  SlidersHorizontal,
+  RotateCcw,
+  MapPin,
+  Navigation,
+  Loader2,
+  BookOpen,
+  Laptop,
+  Armchair,
+  PenTool,
+  Package,
+} from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -10,13 +21,14 @@ import { Slider } from "@/components/ui/slider";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
+import { cn } from "@/lib/utils";
 
 const CATEGORIES = [
-  { id: "BOOKS", label: "Books & Textbooks" },
-  { id: "ELECTRONICS", label: "Electronics & Gadgets" },
-  { id: "FURNITURE", label: "Dorm Furniture" },
-  { id: "STATIONERY", label: "Stationery & Supplies" },
-  { id: "OTHER", label: "Other Goods" },
+  { id: "BOOKS", label: "Books & Textbooks", icon: BookOpen },
+  { id: "ELECTRONICS", label: "Electronics & Gadgets", icon: Laptop },
+  { id: "FURNITURE", label: "Dorm Furniture", icon: Armchair },
+  { id: "STATIONERY", label: "Stationery & Supplies", icon: PenTool },
+  { id: "OTHER", label: "Other Goods", icon: Package },
 ];
 
 const CONDITIONS = [
@@ -42,6 +54,7 @@ export function BrowseFilters({ className, onFilterChange }: BrowseFiltersProps)
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
+  const instanceId = useId();
 
   // Parse active filters from URL
   const selectedCategories = searchParams.getAll("category");
@@ -158,26 +171,34 @@ export function BrowseFilters({ className, onFilterChange }: BrowseFiltersProps)
     if (onFilterChange) onFilterChange();
   };
 
-  const hasActiveFilters =
-    selectedCategories.length > 0 ||
-    selectedConditions.length > 0 ||
-    selectedTypes.length > 0 ||
-    urlMinPrice > 0 ||
-    urlMaxPrice < 50000 ||
-    isNearMe;
+  const activeFilterCount =
+    selectedCategories.length +
+    selectedConditions.length +
+    selectedTypes.length +
+    (urlMinPrice > 0 || urlMaxPrice < 50000 ? 1 : 0) +
+    (isNearMe ? 1 : 0);
+
+  const hasActiveFilters = activeFilterCount > 0;
 
   return (
     <div className={className}>
-      <div className="flex items-center justify-between pb-3 border-b border-border/60">
+      <div className="flex items-center justify-between pb-3.5 border-b border-border/70">
         <div className="flex items-center gap-2">
-          <SlidersHorizontal className="h-4 w-4 text-primary" />
+          <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-primary-tint text-primary">
+            <SlidersHorizontal className="h-3.5 w-3.5" />
+          </div>
           <h3 className="font-bold text-sm tracking-wide uppercase font-heading">Filters</h3>
+          {hasActiveFilters && (
+            <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1.5 text-[10px] font-bold text-primary-foreground">
+              {activeFilterCount}
+            </span>
+          )}
         </div>
         {hasActiveFilters && (
           <button
             type="button"
             onClick={handleResetAll}
-            className="flex items-center gap-1 text-xs text-muted-foreground hover:text-primary transition-colors"
+            className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-medium text-muted-foreground hover:bg-primary-tint hover:text-primary transition-colors"
           >
             <RotateCcw className="h-3 w-3" />
             <span>Reset</span>
@@ -185,16 +206,16 @@ export function BrowseFilters({ className, onFilterChange }: BrowseFiltersProps)
         )}
       </div>
 
-      <div className="py-4 space-y-6">
+      <div className="py-4 space-y-5">
         {/* Location / Near Me Filter */}
         <div className="space-y-3">
           <div className="flex items-center justify-between">
-            <Label className="text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
+            <Label className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
               <MapPin className="h-3.5 w-3.5 text-primary" />
               Location Radius
             </Label>
             {isNearMe && (
-              <span className="flex h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+              <span className="flex h-2 w-2 rounded-full bg-status-available animate-pulse" />
             )}
           </div>
 
@@ -235,11 +256,12 @@ export function BrowseFilters({ className, onFilterChange }: BrowseFiltersProps)
                       key={r}
                       type="button"
                       onClick={() => handleSelectRadius(r)}
-                      className={`text-xs py-1 rounded-lg border font-semibold transition ${
+                      className={cn(
+                        "text-xs py-1 rounded-lg border font-semibold transition",
                         isSelected
                           ? "bg-primary text-primary-foreground border-primary"
                           : "bg-muted/30 border-border/70 hover:bg-muted text-muted-foreground"
-                      }`}
+                      )}
                     >
                       {r} km
                     </button>
@@ -251,28 +273,50 @@ export function BrowseFilters({ className, onFilterChange }: BrowseFiltersProps)
         </div>
 
         <Separator />
+
         {/* Category Filter */}
-        <div className="space-y-3">
-          <Label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
-            Category
-          </Label>
-          <div className="space-y-2">
+        <div className="space-y-2.5">
+          <div className="flex items-center justify-between">
+            <Label className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+              Category
+            </Label>
+            {selectedCategories.length > 0 && (
+              <span className="text-[10px] font-semibold text-primary">
+                {selectedCategories.length} selected
+              </span>
+            )}
+          </div>
+          <div className="space-y-1.5">
             {CATEGORIES.map((cat) => {
               const isChecked = selectedCategories.includes(cat.id);
+              const Icon = cat.icon;
+              const inputId = `${instanceId}-cat-${cat.id}`;
               return (
-                <div key={cat.id} className="flex items-center space-x-2.5">
-                  <Checkbox
-                    id={`cat-${cat.id}`}
-                    checked={isChecked}
-                    onCheckedChange={() => handleToggleParam("category", cat.id)}
-                  />
-                  <label
-                    htmlFor={`cat-${cat.id}`}
-                    className="text-xs font-medium text-foreground cursor-pointer select-none leading-none"
-                  >
-                    {cat.label}
-                  </label>
-                </div>
+                <label
+                  key={cat.id}
+                  htmlFor={inputId}
+                  className={cn(
+                    "flex items-center justify-between gap-2.5 px-2.5 py-2 rounded-xl border text-xs cursor-pointer select-none transition-all",
+                    isChecked
+                      ? "bg-primary-tint border-primary/35 text-primary font-semibold shadow-xs"
+                      : "bg-transparent border-transparent hover:bg-muted/70 hover:border-border/60 text-foreground font-medium"
+                  )}
+                >
+                  <span className="flex items-center gap-2.5 min-w-0">
+                    <Checkbox
+                      id={inputId}
+                      checked={isChecked}
+                      onCheckedChange={() => handleToggleParam("category", cat.id)}
+                    />
+                    <Icon
+                      className={cn(
+                        "h-3.5 w-3.5 shrink-0 transition-colors",
+                        isChecked ? "text-primary" : "text-muted-foreground"
+                      )}
+                    />
+                    <span className="truncate">{cat.label}</span>
+                  </span>
+                </label>
               );
             })}
           </div>
@@ -281,27 +325,32 @@ export function BrowseFilters({ className, onFilterChange }: BrowseFiltersProps)
         <Separator />
 
         {/* Listing Type Filter */}
-        <div className="space-y-3">
-          <Label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+        <div className="space-y-2.5">
+          <Label className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
             Listing Type
           </Label>
-          <div className="space-y-2">
+          <div className="space-y-1.5">
             {LISTING_TYPES.map((type) => {
               const isChecked = selectedTypes.includes(type.id);
+              const inputId = `${instanceId}-type-${type.id}`;
               return (
-                <div key={type.id} className="flex items-center space-x-2.5">
+                <label
+                  key={type.id}
+                  htmlFor={inputId}
+                  className={cn(
+                    "flex items-center gap-2.5 px-2.5 py-2 rounded-xl border text-xs cursor-pointer select-none transition-all",
+                    isChecked
+                      ? "bg-primary-tint border-primary/35 text-primary font-semibold shadow-xs"
+                      : "bg-transparent border-transparent hover:bg-muted/70 hover:border-border/60 text-foreground font-medium"
+                  )}
+                >
                   <Checkbox
-                    id={`type-${type.id}`}
+                    id={inputId}
                     checked={isChecked}
                     onCheckedChange={() => handleToggleParam("type", type.id)}
                   />
-                  <label
-                    htmlFor={`type-${type.id}`}
-                    className="text-xs font-medium text-foreground cursor-pointer select-none leading-none"
-                  >
-                    {type.label}
-                  </label>
-                </div>
+                  <span>{type.label}</span>
+                </label>
               );
             })}
           </div>
@@ -312,7 +361,7 @@ export function BrowseFilters({ className, onFilterChange }: BrowseFiltersProps)
         {/* Price Range Slider */}
         <div className="space-y-3">
           <div className="flex items-center justify-between">
-            <Label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+            <Label className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
               Price Range
             </Label>
             <span className="text-xs font-semibold text-primary">
@@ -350,7 +399,7 @@ export function BrowseFilters({ className, onFilterChange }: BrowseFiltersProps)
                   handleApplyPrice(sliderRange[0], sliderRange[1]);
                   setLocalRange(null);
                 }}
-                className="h-8 text-xs"
+                className="h-8 text-xs rounded-lg"
               />
             </div>
             <div>
@@ -368,7 +417,7 @@ export function BrowseFilters({ className, onFilterChange }: BrowseFiltersProps)
                   handleApplyPrice(sliderRange[0], sliderRange[1]);
                   setLocalRange(null);
                 }}
-                className="h-8 text-xs"
+                className="h-8 text-xs rounded-lg"
               />
             </div>
           </div>
@@ -377,27 +426,28 @@ export function BrowseFilters({ className, onFilterChange }: BrowseFiltersProps)
         <Separator />
 
         {/* Condition Filter */}
-        <div className="space-y-3">
-          <Label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+        <div className="space-y-2.5">
+          <Label className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
             Condition
           </Label>
-          <div className="space-y-2">
+          <div className="flex flex-wrap gap-1.5">
             {CONDITIONS.map((cond) => {
               const isChecked = selectedConditions.includes(cond.id);
               return (
-                <div key={cond.id} className="flex items-center space-x-2.5">
-                  <Checkbox
-                    id={`cond-${cond.id}`}
-                    checked={isChecked}
-                    onCheckedChange={() => handleToggleParam("condition", cond.id)}
-                  />
-                  <label
-                    htmlFor={`cond-${cond.id}`}
-                    className="text-xs font-medium text-foreground cursor-pointer select-none leading-none"
-                  >
-                    {cond.label}
-                  </label>
-                </div>
+                <button
+                  key={cond.id}
+                  type="button"
+                  onClick={() => handleToggleParam("condition", cond.id)}
+                  aria-pressed={isChecked}
+                  className={cn(
+                    "px-2.5 py-1.5 rounded-xl border text-xs font-medium transition-all",
+                    isChecked
+                      ? "bg-primary text-primary-foreground border-primary shadow-xs font-semibold"
+                      : "bg-muted/40 border-border/70 text-foreground hover:bg-primary-tint hover:text-primary hover:border-primary/30"
+                  )}
+                >
+                  {cond.label}
+                </button>
               );
             })}
           </div>
@@ -406,4 +456,3 @@ export function BrowseFilters({ className, onFilterChange }: BrowseFiltersProps)
     </div>
   );
 }
-

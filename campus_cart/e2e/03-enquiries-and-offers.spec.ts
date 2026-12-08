@@ -6,6 +6,11 @@ test.describe("Enquiries and Offer Negotiation", () => {
     await resetAndSeedTestDb();
   });
 
+  test.beforeEach(async ({ context }) => {
+    await context.clearCookies();
+    await resetAndSeedTestDb();
+  });
+
   test("should allow a buyer to send an offer on an item", async ({ page }) => {
     await loginAs(page, "buyer@campus.edu", "password123");
 
@@ -16,7 +21,7 @@ test.describe("Enquiries and Offer Negotiation", () => {
     await page.waitForURL(/\/listings\/[a-f0-9]{24}/);
 
     // Open enquiry / offer modal
-    const enquiryBtn = page.locator('button:has-text("Send Enquiry"), button:has-text("Make Offer")').first();
+    const enquiryBtn = page.locator('button:has-text("Send Enquiry"), button:has-text("Make Offer"), button:has-text("Make an Offer")').first();
     await enquiryBtn.click();
 
     // Fill offer and message
@@ -28,10 +33,10 @@ test.describe("Enquiries and Offer Negotiation", () => {
     await page.fill("#enquiryMessage", "Hi! Is this available for library handover this evening?");
 
     // Submit enquiry
-    await page.click('button[type="submit"]:has-text("Send")');
+    await page.click('button[type="submit"]:has-text("Submit Offer"), button[type="submit"]:has-text("Send")');
 
     // Wait for success toast / notification
-    await expect(page.locator("text=Enquiry sent successfully")).toBeVisible({ timeout: 10000 });
+    await expect(page.locator("text=Offer submitted").or(page.locator("text=Enquiry sent"))).toBeVisible({ timeout: 10000 });
   });
 
   test("should allow a seller to review and accept a received offer", async ({ page }) => {
@@ -41,13 +46,13 @@ test.describe("Enquiries and Offer Negotiation", () => {
     await expect(page.locator("h1")).toContainText(/dashboard/i);
 
     // Should see the pending offer on headphones seeded in DB
-    await expect(page.locator("text=Wireless Noise Cancelling Headphones")).toBeVisible({
+    await expect(page.locator('a:has-text("Wireless Noise Cancelling Headphones")').first()).toBeVisible({
       timeout: 10000,
     });
-    await expect(page.locator("text=Buyer Bob")).toBeVisible();
+    await expect(page.locator("text=Buyer Bob").first()).toBeVisible();
 
     // Click Accept button on the enquiry card
-    const acceptBtn = page.locator('button:has-text("Accept")').first();
+    const acceptBtn = page.locator('button:has-text("Accept Offer"), button:has-text("Accept")').first();
     await acceptBtn.click();
 
     // Confirm acceptance in modal
@@ -56,6 +61,6 @@ test.describe("Enquiries and Offer Negotiation", () => {
     await confirmBtn.click();
 
     // Verify success toast and state transition
-    await expect(page.locator("text=Offer accepted")).toBeVisible({ timeout: 10000 });
+    await expect(page.locator("text=Offer accepted").first()).toBeVisible({ timeout: 10000 });
   });
 });

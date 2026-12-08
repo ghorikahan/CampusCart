@@ -11,7 +11,7 @@ interface NeedsAttentionPanelProps {
 export function NeedsAttentionPanel({ items }: NeedsAttentionPanelProps) {
   if (items.length === 0) {
     return (
-      <Card className="rounded-2xl border border-border/70 shadow-xs bg-card/60">
+      <Card className="rounded-2xl border  border-border/70 shadow-xs bg-card/60">
         <CardHeader className="pb-3">
           <CardTitle className="text-sm font-bold font-heading flex items-center gap-2">
             <CheckCircle2 className="h-4 w-4 text-emerald-500" />

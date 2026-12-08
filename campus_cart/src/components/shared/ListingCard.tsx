@@ -71,7 +71,6 @@ export function ListingCard({
   });
 
 
-
   return (
     <div
       className={cn(
@@ -91,7 +90,7 @@ export function ListingCard({
               placeholder="blur"
               blurDataURL={DEFAULT_BLUR_DATA_URL}
               className={cn(
-                "object-cover transition-transform duration-300 group-hover:scale-105",
+                "object-cover transition-transform duration-300 group-hover:scale-105 pointer-events-none",
                 !isAvailable && "grayscale-[40%] opacity-90"
               )}
               onError={() => setImageError(true)}
@@ -104,22 +103,15 @@ export function ListingCard({
 
           {/* Status Ribbon if Sold or Reserved */}
           {listing.status === "SOLD" && (
-            <div className="status-ribbon bg-destructive text-destructive-foreground shadow-sm">
+            <div className="status-ribbon bg-status-sold text-white shadow-sm">
               SOLD
             </div>
           )}
           {listing.status === "RESERVED" && (
-            <div className="status-ribbon bg-amber-500 text-white shadow-sm">
+            <div className="status-ribbon bg-status-reserved text-white shadow-sm">
               RESERVED
             </div>
           )}
-
-          {/* Favorite Heart Button */}
-          <FavoriteButton
-            listingId={listing.id}
-            initialIsFavorite={initialFavorite}
-            onToggle={onFavoriteToggle ? () => onFavoriteToggle(listing.id) : undefined}
-          />
 
           {/* Category & Condition Badges overlay bottom */}
           <div className="absolute bottom-2.5 left-2.5 flex items-center gap-1.5">
@@ -185,7 +177,14 @@ export function ListingCard({
           </div>
         </div>
       </Link>
+
+      {/* Floating Favorite Heart Button at top-right corner rendered AFTER Link */}
+      <FavoriteButton
+        listingId={listing.id}
+        initialIsFavorite={initialFavorite}
+        onToggle={onFavoriteToggle ? () => onFavoriteToggle(listing.id) : undefined}
+        className="z-30 pointer-events-auto"
+      />
     </div>
   );
 }
-

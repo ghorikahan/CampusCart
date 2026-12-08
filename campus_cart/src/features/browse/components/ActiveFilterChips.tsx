@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
-import { X } from "lucide-react";
+import { X, MapPin } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 
 const labels: Record<string, string> = {
@@ -78,17 +78,18 @@ export function ActiveFilterChips() {
   if (!hasFilters) return null;
 
   return (
-    <div className="flex flex-wrap items-center gap-2 pt-2">
-      <span className="text-xs text-muted-foreground font-medium">Active:</span>
+    <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-border/70 bg-card/70 px-3.5 py-2.5">
+      <span className="text-xs text-muted-foreground font-semibold mr-0.5">Active:</span>
 
       {lat && lng && (
         <Badge
-          variant="secondary"
-          className="gap-1.5 pr-1.5 py-1 text-xs rounded-lg cursor-pointer bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/20"
+          variant="available"
+          className="gap-1.5 pr-1.5 py-1 text-xs rounded-full cursor-pointer transition-colors"
           onClick={removeLocation}
         >
-          <span>📍 Within {radius} km</span>
-          <X className="h-3 w-3 text-muted-foreground hover:text-foreground" />
+          <MapPin className="h-3 w-3" />
+          <span>Within {radius} km</span>
+          <X className="h-3 w-3 opacity-75 hover:opacity-100" />
         </Badge>
       )}
 
@@ -96,11 +97,11 @@ export function ActiveFilterChips() {
         <Badge
           key={`cat-${cat}`}
           variant="secondary"
-          className="gap-1.5 pr-1.5 py-1 text-xs rounded-lg cursor-pointer hover:bg-muted"
+          className="gap-1.5 pr-1.5 py-1 text-xs rounded-full cursor-pointer border border-primary/25 bg-primary-tint text-primary hover:bg-primary/15 transition-colors"
           onClick={() => removeParamValue("category", cat)}
         >
           <span>{labels[cat] || cat}</span>
-          <X className="h-3 w-3 text-muted-foreground hover:text-foreground" />
+          <X className="h-3 w-3 opacity-75 hover:opacity-100" />
         </Badge>
       ))}
 
@@ -108,11 +109,11 @@ export function ActiveFilterChips() {
         <Badge
           key={`type-${type}`}
           variant="secondary"
-          className="gap-1.5 pr-1.5 py-1 text-xs rounded-lg cursor-pointer hover:bg-muted"
+          className="gap-1.5 pr-1.5 py-1 text-xs rounded-full cursor-pointer border border-border bg-muted text-foreground hover:bg-muted/70 transition-colors"
           onClick={() => removeParamValue("type", type)}
         >
           <span>{labels[type] || type}</span>
-          <X className="h-3 w-3 text-muted-foreground hover:text-foreground" />
+          <X className="h-3 w-3 opacity-75 hover:opacity-100" />
         </Badge>
       ))}
 
@@ -120,36 +121,35 @@ export function ActiveFilterChips() {
         <Badge
           key={`cond-${cond}`}
           variant="secondary"
-          className="gap-1.5 pr-1.5 py-1 text-xs rounded-lg cursor-pointer hover:bg-muted"
+          className="gap-1.5 pr-1.5 py-1 text-xs rounded-full cursor-pointer border border-border bg-muted text-foreground hover:bg-muted/70 transition-colors"
           onClick={() => removeParamValue("condition", cond)}
         >
           <span>{labels[cond] || cond}</span>
-          <X className="h-3 w-3 text-muted-foreground hover:text-foreground" />
+          <X className="h-3 w-3 opacity-75 hover:opacity-100" />
         </Badge>
       ))}
 
       {(minPrice || maxPrice) && (
         <Badge
           variant="secondary"
-          className="gap-1.5 pr-1.5 py-1 text-xs rounded-lg cursor-pointer hover:bg-muted"
+          className="gap-1.5 pr-1.5 py-1 text-xs rounded-full cursor-pointer border border-border bg-muted text-foreground hover:bg-muted/70 transition-colors"
           onClick={removePrice}
         >
           <span>
             ₹{minPrice ? Number(minPrice).toLocaleString("en-IN") : "0"} – ₹
             {maxPrice ? Number(maxPrice).toLocaleString("en-IN") : "50,000+"}
           </span>
-          <X className="h-3 w-3 text-muted-foreground hover:text-foreground" />
+          <X className="h-3 w-3 opacity-75 hover:opacity-100" />
         </Badge>
       )}
 
       <button
         type="button"
         onClick={clearAll}
-        className="text-xs font-semibold text-primary hover:underline ml-1"
+        className="ml-auto sm:ml-1 rounded-full px-2.5 py-1 text-xs font-semibold text-primary hover:bg-primary-tint transition-colors"
       >
         Clear all
       </button>
     </div>
   );
 }
-

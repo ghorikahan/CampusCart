@@ -103,7 +103,7 @@ export async function removeFavorite(
 
     await Favorite.findOneAndDelete({
       user: user.id,
-      listing: listingId,
+      $or: [{ listing: listingId }, { _id: listingId }],
     });
 
     revalidatePath(`/listings/${listingId}`);

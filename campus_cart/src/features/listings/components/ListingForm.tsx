@@ -408,7 +408,7 @@ export function ListingForm({
           if (newId) {
             router.push(`/listings/${newId}`);
           } else {
-            router.push("/dashboard/listings");
+            router.push("/dashboard?tab=listings");
           }
         } else {
           if (!listingId) return;

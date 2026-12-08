@@ -87,7 +87,7 @@ export function FavoriteButton({
         className={cn(
           "absolute top-3 right-3 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-background/80 backdrop-blur-sm shadow-sm transition hover:scale-110 hover:bg-background",
           optimisticFavorited
-            ? "text-rose-500 hover:text-rose-600"
+            ? "text-accent hover:text-accent/90"
             : "text-muted-foreground hover:text-foreground",
           className
         )}
@@ -96,7 +96,7 @@ export function FavoriteButton({
           className={cn(
             "h-4 w-4 transition-transform active:scale-125",
             optimisticFavorited
-              ? "fill-rose-500 stroke-rose-500"
+              ? "fill-accent stroke-accent"
               : "stroke-current fill-none"
           )}
         />
@@ -116,7 +116,7 @@ export function FavoriteButton({
         className={cn(
           "gap-2 rounded-xl transition-all font-medium",
           optimisticFavorited &&
-            "bg-rose-500/10 text-rose-600 hover:bg-rose-500/20 dark:text-rose-400 border-rose-500/30",
+            "bg-accent/10 text-accent hover:bg-accent/20 border-accent/30",
           className
         )}
       >
@@ -124,7 +124,7 @@ export function FavoriteButton({
           className={cn(
             "h-4 w-4 transition-transform active:scale-125",
             optimisticFavorited
-              ? "fill-rose-500 stroke-rose-500"
+              ? "fill-accent stroke-accent"
               : "text-muted-foreground"
           )}
         />
@@ -143,15 +143,15 @@ export function FavoriteButton({
       disabled={isPending}
       aria-label={optimisticFavorited ? "Remove from favorites" : "Save to favorites"}
       className={cn(
-        "rounded-xl transition hover:text-rose-500",
-        optimisticFavorited && "text-rose-500 hover:text-rose-600",
+        "rounded-xl transition hover:text-accent",
+        optimisticFavorited && "text-accent hover:text-accent/90",
         className
       )}
     >
       <Heart
         className={cn(
           "h-4 w-4",
-          optimisticFavorited && "fill-rose-500 stroke-rose-500"
+          optimisticFavorited && "fill-accent stroke-accent"
         )}
       />
     </Button>

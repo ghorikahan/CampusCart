@@ -23,24 +23,25 @@ export function NavbarFavorites({ initialCount = 0 }: NavbarFavoritesProps) {
   const count = data?.count ?? initialCount;
 
   return (
-    <Link href="/favorites" aria-label={`Saved Items (${count})`}>
-      <Button
-        variant="ghost"
-        size="icon"
-        className="relative rounded-xl transition-colors hover:text-rose-500"
-      >
+    <Button
+      variant="ghost"
+      size="icon"
+      asChild
+      className="relative rounded-xl transition-colors hover:text-accent"
+    >
+      <Link href="/favorites" aria-label={`Saved Items (${count})`}>
         <Heart className="h-5 w-5" />
         {count > 0 && (
           <span
             className={cn(
-              "absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-rose-500 px-1 text-[10px] font-bold text-white shadow-sm",
+              "absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-accent px-1 text-[10px] font-bold text-accent-foreground shadow-sm",
               "animate-in zoom-in-75 duration-200"
             )}
           >
             {count > 9 ? "9+" : count}
           </span>
         )}
-      </Button>
-    </Link>
+      </Link>
+    </Button>
   );
 }

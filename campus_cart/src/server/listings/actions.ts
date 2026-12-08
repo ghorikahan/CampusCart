@@ -406,3 +406,12 @@ export async function updateListingStatus(
   }
 }
 
+/**
+ * Server action to record a listing view and update session cookies.
+ */
+export async function recordListingViewAction(listingId: string): Promise<boolean> {
+  const { incrementViewCount } = await import("./queries");
+  return incrementViewCount(listingId);
+}
+
+

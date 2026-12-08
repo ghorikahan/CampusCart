@@ -45,7 +45,7 @@ export function MobileMenu({ isLoggedIn }: MobileMenuProps) {
               <Link
                 href="/listings/new"
                 onClick={() => setOpen(false)}
-                className="flex items-center gap-3 px-6 py-3 text-sm font-medium text-primary hover:bg-primary/5 transition-colors"
+                className="flex items-center gap-3 px-6 py-3 text-sm font-medium text-accent hover:bg-accent/10 transition-colors"
               >
                 <PlusCircle className="h-4 w-4" />
                 Sell an Item

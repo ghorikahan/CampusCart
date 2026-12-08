@@ -64,7 +64,7 @@ export function UserNav({ user }: UserNavProps) {
           </DropdownMenuItem>
         </Link>
 
-        <Link href="/dashboard/listings">
+        <Link href="/dashboard?tab=listings">
           <DropdownMenuItem>
             <Package className="h-4 w-4 text-muted-foreground" />
             <span>My Listings</span>

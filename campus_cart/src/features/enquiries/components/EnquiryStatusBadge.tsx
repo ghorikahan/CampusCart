@@ -14,40 +14,40 @@ const statusConfig: Record<
   EnquiryStatus,
   {
     label: string;
-    variant: "warning" | "success" | "destructive" | "secondary" | "outline";
+    variant: "reserved" | "available" | "rejected" | "sold" | "outline";
     icon: typeof Clock;
     classes: string;
   }
 > = {
   PENDING: {
     label: "Pending Response",
-    variant: "warning",
+    variant: "reserved",
     icon: Clock,
-    classes: "bg-amber-500/10 text-amber-700 dark:text-amber-400 border-amber-500/30",
+    classes: "bg-status-reserved/15 text-status-reserved border-status-reserved/30",
   },
   ACCEPTED: {
     label: "Offer Accepted",
-    variant: "success",
+    variant: "available",
     icon: CheckCircle2,
-    classes: "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/30",
+    classes: "bg-status-available/15 text-status-available border-status-available/30",
   },
   REJECTED: {
     label: "Declined",
-    variant: "destructive",
+    variant: "rejected",
     icon: XCircle,
-    classes: "bg-rose-500/10 text-rose-700 dark:text-rose-400 border-rose-500/30",
+    classes: "bg-status-rejected/15 text-status-rejected border-status-rejected/30",
   },
   WITHDRAWN: {
     label: "Withdrawn",
-    variant: "secondary",
+    variant: "sold",
     icon: ArrowLeftCircle,
-    classes: "bg-muted text-muted-foreground border-border/60",
+    classes: "bg-status-sold/15 text-status-sold border-status-sold/30",
   },
   EXPIRED: {
     label: "Expired",
     variant: "outline",
     icon: AlertTriangle,
-    classes: "bg-muted/40 text-muted-foreground/80 border-border/40",
+    classes: "bg-muted/40 text-muted-foreground border-border/60",
   },
 };
 

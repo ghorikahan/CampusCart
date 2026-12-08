@@ -1,5 +1,10 @@
 import { v2 as cloudinary, type UploadApiResponse } from "cloudinary";
+import { mkdir, unlink, writeFile } from "fs/promises";
+import path from "path";
+import { randomUUID } from "crypto";
 import { env } from "@/lib/env";
+
+const LOCAL_UPLOAD_DIR = path.join(process.cwd(), "data", "uploads");
 
 const isConfigured = Boolean(
   env.CLOUDINARY_CLOUD_NAME &&
@@ -38,12 +43,15 @@ export async function uploadToCloudinary(
   const folder = options.folder ?? "campuscart/listings";
 
   if (!isConfigured) {
-    // In dev / test environments without Cloudinary keys, generate a consistent mock URL
-    console.warn("⚠️ Cloudinary credentials missing. Using placeholder URL for upload.");
-    const mockId = `mock_${Date.now()}_${Math.random().toString(36).substring(2, 9)}`;
+    // Save locally under data/uploads and serve via /api/uploads/[filename]
+    // so user-uploaded laptop photos persist and render without Cloudinary credentials.
+    await mkdir(LOCAL_UPLOAD_DIR, { recursive: true });
+    const fileName = `upload_${Date.now()}_${randomUUID().slice(0, 8)}.webp`;
+    await writeFile(path.join(LOCAL_UPLOAD_DIR, fileName), buffer);
+
     return {
-      url: `https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=1200&q=80`,
-      publicId: `${folder}/${mockId}`,
+      url: `/api/uploads/${fileName}`,
+      publicId: `local:${fileName}`,
       width: 1200,
       height: 800,
       format: "webp",
@@ -81,6 +89,22 @@ export async function uploadToCloudinary(
 export async function deleteFromCloudinary(publicId?: string): Promise<boolean> {
   if (!publicId || publicId.startsWith("mock_") || publicId.includes("/mock_")) {
     return true;
+  }
+
+  if (publicId.startsWith("local:")) {
+    try {
+      const safeName = path.basename(publicId.slice("local:".length));
+      if (safeName) {
+        await unlink(path.join(LOCAL_UPLOAD_DIR, safeName));
+      }
+      return true;
+    } catch (error) {
+      const isNotFound =
+        error instanceof Error &&
+        "code" in error &&
+        (error as NodeJS.ErrnoException).code === "ENOENT";
+      return isNotFound;
+    }
   }
 
   if (!isConfigured) {

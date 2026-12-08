@@ -111,15 +111,21 @@ export function SearchBar({
       >
         {/* Category select */}
         <Select value={category} onValueChange={setCategory}>
-          <SelectTrigger className="h-9 w-28 shrink-0 rounded-none border-0 border-r border-border bg-transparent text-xs focus:ring-0 focus:ring-offset-0 focus-visible:ring-0">
+          <SelectTrigger className="h-9 w-28 sm:w-32 shrink-0 rounded-none border-0 border-r border-border bg-muted/40 hover:bg-muted/70 text-xs font-medium text-foreground transition-colors focus:ring-0 focus:ring-offset-0 focus-visible:ring-0">
             <SelectValue />
           </SelectTrigger>
-          <SelectContent>
-            {categories.map((c) => (
-              <SelectItem key={c.value} value={c.value} className="text-xs">
-                {c.label}
-              </SelectItem>
-            ))}
+          <SelectContent className="min-w-[10rem]">
+            {categories.map((c) => {
+              const CatIcon = categoryIcons[c.value];
+              return (
+                <SelectItem key={c.value} value={c.value} className="text-xs">
+                  <span className="inline-flex items-center gap-2">
+                    {CatIcon && <CatIcon className="h-3.5 w-3.5 text-muted-foreground" />}
+                    <span>{c.label}</span>
+                  </span>
+                </SelectItem>
+              );
+            })}
           </SelectContent>
         </Select>
 

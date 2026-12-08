@@ -13,6 +13,7 @@ import {
   ImageIcon,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 export type UploadedImage = {
@@ -239,6 +240,8 @@ export function ImageUploader({
     handleMove(index, 0);
   };
 
+  const isLimitReached = value.length >= maxImages;
+
   return (
     <div className="space-y-4">
       {/* Upload Drag & Drop Zone */}
@@ -246,13 +249,17 @@ export function ImageUploader({
         onDragOver={handleDragOver}
         onDragLeave={handleDragLeave}
         onDrop={handleDrop}
-        onClick={() => fileInputRef.current?.click()}
+        onClick={() => {
+          if (!isLimitReached && uploadingCount === 0) {
+            fileInputRef.current?.click();
+          }
+        }}
         className={cn(
-          "relative flex flex-col items-center justify-center p-8 rounded-2xl border-2 border-dashed transition-all cursor-pointer text-center",
+          "relative flex flex-col items-center justify-center p-7 sm:p-8 rounded-2xl border-2 border-dashed transition-all cursor-pointer text-center",
           isDragging
             ? "border-primary bg-primary/5 scale-[1.005]"
             : "border-border/80 bg-muted/20 hover:bg-muted/40 hover:border-primary/50",
-          value.length >= maxImages && "pointer-events-none opacity-60"
+          isLimitReached && "pointer-events-none opacity-60"
         )}
       >
         <input
@@ -261,25 +268,42 @@ export function ImageUploader({
           accept="image/jpeg,image/png,image/webp"
           multiple
           className="hidden"
-          disabled={value.length >= maxImages || uploadingCount > 0}
+          disabled={isLimitReached || uploadingCount > 0}
           onChange={(e) => {
             if (e.target.files && e.target.files.length > 0) {
               handleUploadFiles(e.target.files);
-              e.target.value = ""; // Reset input
+              e.target.value = "";
             }
           }}
         />
 
-        <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 text-primary mb-3">
+        <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary-tint text-primary mb-3">
           <UploadCloud className="h-6 w-6" />
         </div>
 
         <p className="text-sm font-semibold text-foreground">
-          Click to upload or drag and drop photos
+          Click to upload or drag & drop photos
         </p>
         <p className="text-xs text-muted-foreground mt-1">
           JPEG, PNG, or WebP up to 10MB each (max {maxImages} photos)
         </p>
+
+        <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            disabled={isLimitReached || uploadingCount > 0}
+            onClick={(e) => {
+              e.stopPropagation();
+              fileInputRef.current?.click();
+            }}
+            className="rounded-xl gap-1.5 text-xs bg-card"
+          >
+            <UploadCloud className="h-3.5 w-3.5" />
+            Choose Files
+          </Button>
+        </div>
 
         {uploadingCount > 0 && (
           <div className="mt-3 flex items-center gap-2 text-xs font-medium text-primary animate-pulse">
@@ -415,4 +439,3 @@ export function ImageUploader({
     </div>
   );
 }
-

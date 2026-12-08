@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, ChevronRight } from "lucide-react";
@@ -5,6 +6,7 @@ import { requireUser } from "@/server/auth";
 import { getFavoriteListings } from "@/server/favorites/queries";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { FavoritesView } from "@/features/favorites/components/FavoritesView";
+import { FavoritesSkeleton } from "@/features/favorites/components/FavoritesSkeleton";
 import type {
   FavoriteFilterType,
   FavoriteSortType,
@@ -24,9 +26,7 @@ interface FavoritesPageProps {
   }>;
 }
 
-export default async function FavoritesPage({
-  searchParams,
-}: FavoritesPageProps) {
+async function FavoritesContent({ searchParams }: FavoritesPageProps) {
   await requireUser();
   const { filter, sort } = await searchParams;
 
@@ -43,6 +43,18 @@ export default async function FavoritesPage({
     sort: validSort,
   });
 
+  return (
+    <FavoritesView
+      data={data}
+      currentFilter={validFilter}
+      currentSort={validSort}
+    />
+  );
+}
+
+export default function FavoritesPage({
+  searchParams,
+}: FavoritesPageProps) {
   return (
     <div className="min-h-screen bg-background pb-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6">
@@ -72,11 +84,9 @@ export default async function FavoritesPage({
 
         {/* Favorites View */}
         <div className="mt-8">
-          <FavoritesView
-            data={data}
-            currentFilter={validFilter}
-            currentSort={validSort}
-          />
+          <Suspense fallback={<FavoritesSkeleton />}>
+            <FavoritesContent searchParams={searchParams} />
+          </Suspense>
         </div>
       </div>
     </div>

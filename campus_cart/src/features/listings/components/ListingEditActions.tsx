@@ -86,7 +86,7 @@ export function ListingEditActions({
       if (res.success) {
         toast.success("Listing deleted successfully.");
         setDeleteDialogOpen(false);
-        router.push("/dashboard/listings");
+        router.push("/dashboard?tab=listings");
         router.refresh();
       } else {
         toast.error(res.error || "Failed to delete listing.");

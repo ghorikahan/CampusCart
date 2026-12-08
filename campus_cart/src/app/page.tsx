@@ -376,7 +376,7 @@ export default function HomePage() {
 
             <div className="flex items-center gap-3 shrink-0">
               <Link href="/listings/new">
-                <Button size="lg" variant="secondary" className="rounded-xl font-bold gap-2 shadow-md">
+                <Button size="lg" className="rounded-xl font-bold gap-2 shadow-md bg-accent text-accent-foreground hover:bg-accent/90 border-0">
                   <PlusCircle className="h-4 w-4" />
                   List an Item Now
                 </Button>

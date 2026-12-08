@@ -36,8 +36,8 @@ export function MobileBottomNav() {
               aria-label={label}
             >
               {isPrimary ? (
-                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary shadow-md shadow-primary/30">
-                  <Icon className="h-5 w-5 text-primary-foreground" />
+                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-accent shadow-md shadow-accent/25">
+                  <Icon className="h-5 w-5 text-accent-foreground" />
                 </div>
               ) : (
                 <>

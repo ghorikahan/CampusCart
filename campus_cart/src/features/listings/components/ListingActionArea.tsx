@@ -274,7 +274,7 @@ export function ListingActionArea({
       const res = await deleteListing(listing.id);
       if (res.success) {
         toast.success("Listing deleted successfully.");
-        router.push("/dashboard/listings");
+        router.push("/dashboard?tab=listings");
       } else {
         toast.error(res.error || "Failed to delete listing.");
       }

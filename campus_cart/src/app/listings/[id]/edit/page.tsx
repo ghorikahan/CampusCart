@@ -51,7 +51,7 @@ export default async function EditListingPage({ params }: EditListingPageProps) 
   // Verify ownership
   const sellerId = listing.seller?.id || listing.seller?._id;
   if (sellerId !== user.id) {
-    redirect("/dashboard/listings");
+    redirect("/dashboard?tab=listings");
   }
 
   return (

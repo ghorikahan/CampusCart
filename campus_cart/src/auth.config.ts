@@ -6,6 +6,8 @@ import type { NextAuthConfig } from "next-auth";
  * Used by Edge middleware for lightweight route protection and token reading.
  */
 export const authConfig = {
+  trustHost: true,
+  secret: process.env.AUTH_SECRET || "development_secret_change_in_production",
   pages: {
     signIn: "/login",
     error: "/login",
@@ -56,4 +58,3 @@ export const authConfig = {
   },
   providers: [],
 } satisfies NextAuthConfig;
-

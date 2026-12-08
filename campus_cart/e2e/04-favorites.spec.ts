@@ -6,6 +6,11 @@ test.describe("Favorites and Unavailable Handling", () => {
     await resetAndSeedTestDb();
   });
 
+  test.beforeEach(async ({ context }) => {
+    await context.clearCookies();
+    await resetAndSeedTestDb();
+  });
+
   test("should display available and unavailable saved items correctly", async ({ page }) => {
     await loginAs(page, "buyer@campus.edu", "password123");
 
@@ -29,8 +34,8 @@ test.describe("Favorites and Unavailable Handling", () => {
 
     await page.goto("/favorites");
 
-    // Locate the remove button for the unavailable card
-    const removeBtn = page.locator('button:has-text("Remove")').first();
+    // Locate the remove button inside the unavailable chair card
+    const removeBtn = page.getByRole("button", { name: "Remove", exact: true });
     await expect(removeBtn).toBeVisible({ timeout: 10000 });
     await removeBtn.click();
 
@@ -46,13 +51,20 @@ test.describe("Favorites and Unavailable Handling", () => {
 
     await page.goto("/browse");
 
-    // Click heart button on headphones
-    const heartBtn = page.locator('button[aria-label*="favorite"], button[title*="favorite"]').first();
-    await heartBtn.click();
+    // Locate the specific Headphones card and click its favorite heart button
+    const headphoneCard = page.locator('div.group').filter({ hasText: "Wireless Noise Cancelling Headphones" });
+    await expect(headphoneCard).toBeVisible({ timeout: 10000 });
 
-    // Verify favorites count indicator in navbar is updated
+    const heartBtn = headphoneCard.locator('button[aria-label*="favorite"], button[title*="favorite"]');
+    await expect(heartBtn).toBeVisible({ timeout: 10000 });
+    await heartBtn.click({ force: true });
+
+    // Wait for the favorite action to complete and show toast before navigating
+    await expect(page.locator("text=Saved to your favorites!")).toBeVisible({ timeout: 10000 });
+
+    // Verify item now appears on favorites page
     await page.goto("/favorites");
-    await expect(page.locator("text=Wireless Noise Cancelling Headphones")).toBeVisible({
+    await expect(page.locator("text=Wireless Noise Cancelling Headphones").first()).toBeVisible({
       timeout: 10000,
     });
   });

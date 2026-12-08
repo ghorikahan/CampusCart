@@ -171,8 +171,19 @@ export async function respondToEnquiry(
     // Check if session / replica set transaction is available
     let session: mongoose.ClientSession | null = null;
     try {
-      session = await mongoose.startSession();
-      session.startTransaction();
+      const rawConn = mongoose.connection as unknown as {
+        client?: { topology?: { description?: { type?: string } } };
+      };
+      const topologyType = rawConn.client?.topology?.description?.type;
+      const isReplicaSet =
+        topologyType === "ReplicaSetWithPrimary" ||
+        topologyType === "ReplicaSetNoPrimary" ||
+        topologyType === "Sharded";
+
+      if (isReplicaSet) {
+        session = await mongoose.startSession();
+        session.startTransaction();
+      }
     } catch {
       // Standalone mode / no replica set support in current environment
       session = null;
@@ -206,7 +217,7 @@ export async function respondToEnquiry(
             },
           },
         },
-        { new: true, session: session || undefined }
+        { returnDocument: "after", session: session || undefined }
       ).populate("listing", "title images status");
 
       if (!enquiry) {
@@ -235,11 +246,14 @@ export async function respondToEnquiry(
 
         // Optionally decline all other pending enquiries on this listing
         if (rejectOtherPending && listing) {
-          const otherPendingEnquiries = await Enquiry.find({
+          const query = Enquiry.find({
             listing: listing._id,
             _id: { $ne: enquiry._id },
             status: "PENDING",
-          }).session(session || null);
+          });
+          const otherPendingEnquiries = session
+            ? await query.session(session)
+            : await query;
 
           if (otherPendingEnquiries.length > 0) {
             await Enquiry.updateMany(
